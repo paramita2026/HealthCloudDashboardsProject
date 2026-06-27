@@ -1,0 +1,160 @@
+<template>
+    <lightning-card>
+        <div slot="title">
+            <lightning-icon icon-name="standard:care_program_enroll" size="small"></lightning-icon>
+            &nbsp;Patient Care Program Dashboard
+        </div>
+
+        <template lwc:if={error}>
+            <div class="slds-p-around_medium">
+                <p class="slds-text-color_error">{error}</p>
+            </div>
+        </template>
+
+        <template lwc:if={isLoaded}>
+
+            <!-- KPI Tiles -->
+            <div class="slds-p-horizontal_medium slds-p-top_medium">
+                <div class="slds-grid slds-gutters slds-wrap">
+                    <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4 slds-m-bottom_small">
+                        <div class="kpi-tile kpi-enrollees">
+                            <lightning-icon icon-name="utility:people" size="small" variant="inverse"></lightning-icon>
+                            <div class="kpi-value">{totalEnrollees}</div>
+                            <div class="kpi-label">Active Enrollees</div>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4 slds-m-bottom_small">
+                        <div class="kpi-tile kpi-programs">
+                            <lightning-icon icon-name="utility:layers" size="small" variant="inverse"></lightning-icon>
+                            <div class="kpi-value">{totalPrograms}</div>
+                            <div class="kpi-label">Care Programs</div>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4 slds-m-bottom_small">
+                        <div class="kpi-tile kpi-requests">
+                            <lightning-icon icon-name="utility:file" size="small" variant="inverse"></lightning-icon>
+                            <div class="kpi-value">{totalCareRequests}</div>
+                            <div class="kpi-label">Care Requests</div>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4 slds-m-bottom_small">
+                        <div class="kpi-tile kpi-observations">
+                            <lightning-icon icon-name="utility:activity" size="small" variant="inverse"></lightning-icon>
+                            <div class="kpi-value">{totalObservations}</div>
+                            <div class="kpi-label">Observations</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enrollees by Care Program Bar Chart -->
+            <div class="slds-p-around_medium">
+                <h3 class="slds-text-heading_small slds-m-bottom_small">Active Enrollees by Care Program</h3>
+                <template for:each={enrolleesByProgram} for:item="item">
+                    <div key={item.programName} class="bar-row slds-m-bottom_x-small">
+                        <div class="bar-label" title={item.programName}>{item.programName}</div>
+                        <div class="bar-track">
+                            <div class="bar-fill" style={item.barStyle}></div>
+                        </div>
+                        <div class="bar-count">{item.count}</div>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Bottom Two Columns -->
+            <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+                <div class="slds-grid slds-gutters slds-wrap">
+
+                    <!-- Care Requests Pipeline -->
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-bottom_medium">
+                        <div class="section-box">
+                            <h3 class="section-title">
+                                <lightning-icon icon-name="utility:file" size="x-small"></lightning-icon>
+                                &nbsp;Recent Care Requests
+                            </h3>
+                            <template lwc:if={hasCareRequests}>
+                                <div class="slds-scrollable_x">
+                                    <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped">
+                                        <thead>
+                                            <tr class="slds-line-height_reset">
+                                                <th><div class="slds-truncate">Request</div></th>
+                                                <th><div class="slds-truncate">Member</div></th>
+                                                <th><div class="slds-truncate">Date</div></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <template for:each={careRequests} for:item="r">
+                                                <tr key={r.id}>
+                                                    <td>
+                                                        <div class="slds-truncate" title={r.name}>
+                                                            <a data-id={r.id} onclick={navigateToCareRequest} class="record-link">{r.name}</a>
+                                                        </div>
+                                                    </td>
+                                                    <td><div class="slds-truncate">{r.memberName}</div></td>
+                                                    <td>
+                                                        <div class="slds-truncate">
+                                                            <lightning-formatted-date-time
+                                                                value={r.createdDate}
+                                                                year="numeric"
+                                                                month="short"
+                                                                day="2-digit">
+                                                            </lightning-formatted-date-time>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </template>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+
+                    <!-- Recent Observations -->
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-bottom_medium">
+                        <div class="section-box">
+                            <h3 class="section-title">
+                                <lightning-icon icon-name="utility:activity" size="x-small"></lightning-icon>
+                                &nbsp;Recent Clinical Observations
+                            </h3>
+                            <template lwc:if={hasObservations}>
+                                <div class="slds-scrollable_x">
+                                    <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped">
+                                        <thead>
+                                            <tr class="slds-line-height_reset">
+                                                <th><div class="slds-truncate">Observation</div></th>
+                                                <th><div class="slds-truncate">Patient</div></th>
+                                                <th><div class="slds-truncate">Value</div></th>
+                                                <th><div class="slds-truncate">Status</div></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <template for:each={observations} for:item="o">
+                                                <tr key={o.id}>
+                                                    <td>
+                                                        <div class="slds-truncate" title={o.name}>
+                                                            <a data-id={o.id} onclick={navigateToObservation} class="record-link">{o.name}</a>
+                                                        </div>
+                                                    </td>
+                                                    <td><div class="slds-truncate">{o.patientName}</div></td>
+                                                    <td><div class="slds-truncate obs-value">{o.value}</div></td>
+                                                    <td>
+                                                        <div class="slds-truncate">
+                                                            <span class={o.statusClass}>{o.status}</span>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </template>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </template>
+    </lightning-card>
+</template>

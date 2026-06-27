@@ -1,0 +1,119 @@
+<template>
+    <lightning-card>
+        <div slot="title">
+            <lightning-icon icon-name="standard:case" size="small"></lightning-icon>
+            &nbsp;Case Management Dashboard
+        </div>
+
+        <template lwc:if={error}>
+            <div class="slds-p-around_medium">
+                <p class="slds-text-color_error">{error}</p>
+            </div>
+        </template>
+
+        <template lwc:if={isLoaded}>
+            <!-- KPI Tiles -->
+            <div class="slds-p-horizontal_medium slds-p-top_medium">
+                <div class="slds-grid slds-gutters slds-wrap">
+                    <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4 slds-m-bottom_small">
+                        <div class="kpi-tile kpi-total">
+                            <div class="kpi-value">{totalCases}</div>
+                            <div class="kpi-label">Total Cases</div>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4 slds-m-bottom_small">
+                        <div class="kpi-tile kpi-open">
+                            <div class="kpi-value">{openCases}</div>
+                            <div class="kpi-label">Open Cases</div>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4 slds-m-bottom_small">
+                        <div class="kpi-tile kpi-escalated">
+                            <div class="kpi-value">{escalatedCases}</div>
+                            <div class="kpi-label">Escalated</div>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4 slds-m-bottom_small">
+                        <div class="kpi-tile kpi-closed">
+                            <div class="kpi-value">{closedCases}</div>
+                            <div class="kpi-label">Closed</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cases by Status Bar Chart -->
+            <div class="slds-p-around_medium">
+                <h3 class="slds-text-heading_small slds-m-bottom_small">Cases by Status</h3>
+                <template for:each={statusData} for:item="item">
+                    <div key={item.status} class="bar-row slds-m-bottom_x-small">
+                        <div class="bar-label">{item.status}</div>
+                        <div class="bar-track">
+                            <div class="bar-fill" style={item.barStyle}></div>
+                        </div>
+                        <div class="bar-count">{item.count}</div>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Escalated Cases List -->
+            <div class="slds-p-around_medium">
+                <h3 class="slds-text-heading_small slds-m-bottom_small">
+                    <lightning-icon icon-name="utility:warning" size="x-small" variant="warning"></lightning-icon>
+                    &nbsp;Escalated Cases (Oldest First)
+                </h3>
+
+                <template lwc:if={hasEscalatedCases}>
+                    <div class="slds-scrollable_x">
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped">
+                            <thead>
+                                <tr class="slds-line-height_reset">
+                                    <th scope="col"><div class="slds-truncate">Case #</div></th>
+                                    <th scope="col"><div class="slds-truncate">Subject</div></th>
+                                    <th scope="col"><div class="slds-truncate">Priority</div></th>
+                                    <th scope="col"><div class="slds-truncate">Owner</div></th>
+                                    <th scope="col"><div class="slds-truncate">Created</div></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={escalatedCasesList} for:item="c">
+                                    <tr key={c.Id}>
+                                        <td>
+                                            <div class="slds-truncate">
+                                                <a data-id={c.Id} onclick={navigateToCase} class="case-link">{c.CaseNumber}</a>
+                                            </div>
+                                        </td>
+                                        <td><div class="slds-truncate">{c.Subject}</div></td>
+                                        <td>
+                                            <div class="slds-truncate">
+                                                <span class={c.priorityClass}>{c.Priority}</span>
+                                            </div>
+                                        </td>
+                                        <td><div class="slds-truncate">{c.ownerName}</div></td>
+                                        <td>
+                                            <div class="slds-truncate">
+                                                <lightning-formatted-date-time
+                                                    value={c.CreatedDate}
+                                                    year="numeric"
+                                                    month="short"
+                                                    day="2-digit">
+                                                </lightning-formatted-date-time>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </template>
+
+                <template lwc:else>
+                    <div class="no-escalated slds-p-around_small">
+                        <lightning-icon icon-name="utility:check" size="x-small" variant="success"></lightning-icon>
+                        &nbsp;No escalated cases at this time.
+                    </div>
+                </template>
+            </div>
+        </template>
+    </lightning-card>
+</template>

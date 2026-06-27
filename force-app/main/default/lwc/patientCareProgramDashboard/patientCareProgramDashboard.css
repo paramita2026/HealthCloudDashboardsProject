@@ -1,0 +1,111 @@
+/* KPI Tiles */
+.kpi-tile {
+    border-radius: 8px;
+    padding: 18px 12px;
+    text-align: center;
+    color: #ffffff;
+}
+.kpi-enrollees   { background-color: #0070d2; }
+.kpi-programs    { background-color: #2e844a; }
+.kpi-requests    { background-color: #e65000; }
+.kpi-observations{ background-color: #8e24aa; }
+
+.kpi-value {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-top: 6px;
+}
+.kpi-label {
+    font-size: 0.8rem;
+    margin-top: 4px;
+    opacity: 0.9;
+    letter-spacing: 0.02em;
+}
+
+/* Bar Chart */
+.bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.bar-label {
+    width: 200px;
+    flex-shrink: 0;
+    font-size: 0.8rem;
+    text-align: right;
+    color: #3e3e3c;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.bar-track {
+    flex: 1;
+    background-color: #f3f3f3;
+    border-radius: 4px;
+    height: 24px;
+    overflow: hidden;
+}
+.bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.6s ease;
+    min-width: 4px;
+}
+.bar-count {
+    width: 24px;
+    text-align: right;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: #3e3e3c;
+}
+
+/* Section Boxes */
+.section-box {
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 12px;
+    height: 100%;
+}
+.section-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #3e3e3c;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+}
+
+/* Clickable record link */
+.record-link {
+    color: #0070d2;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+.record-link:hover {
+    text-decoration: underline;
+}
+
+/* Observation value */
+.obs-value {
+    font-weight: 600;
+    color: #032d60;
+}
+
+/* Observation status badges */
+.obs-status-final {
+    color: #2e844a;
+    font-weight: 600;
+}
+.obs-status-registered {
+    color: #e65000;
+    font-weight: 600;
+}
+.obs-status-preliminary {
+    color: #0070d2;
+    font-weight: 600;
+}
+.obs-status-default {
+    color: #706e6b;
+}

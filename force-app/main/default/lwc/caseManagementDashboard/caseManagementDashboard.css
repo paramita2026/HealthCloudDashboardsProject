@@ -1,0 +1,79 @@
+/* KPI Tiles */
+.kpi-tile {
+    border-radius: 8px;
+    padding: 20px 16px;
+    text-align: center;
+    color: #ffffff;
+}
+.kpi-total    { background-color: #0070d2; }
+.kpi-open     { background-color: #fb8c00; }
+.kpi-escalated { background-color: #e53935; }
+.kpi-closed   { background-color: #546e7a; }
+
+.kpi-value {
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1;
+}
+.kpi-label {
+    font-size: 0.8125rem;
+    margin-top: 6px;
+    opacity: 0.9;
+    letter-spacing: 0.02em;
+}
+
+/* Bar Chart */
+.bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.bar-label {
+    width: 130px;
+    flex-shrink: 0;
+    font-size: 0.8125rem;
+    text-align: right;
+    color: #3e3e3c;
+}
+.bar-track {
+    flex: 1;
+    background-color: #f3f3f3;
+    border-radius: 4px;
+    height: 26px;
+    overflow: hidden;
+}
+.bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.6s ease;
+    min-width: 4px;
+}
+.bar-count {
+    width: 28px;
+    text-align: right;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: #3e3e3c;
+}
+
+/* Priority Badges */
+.badge-high   { color: #c23934; font-weight: 700; }
+.badge-medium { color: #706e6b; font-weight: 600; }
+.badge-low    { color: #3e3e3c; }
+
+/* Clickable case link */
+.case-link {
+    color: #0070d2;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+.case-link:hover {
+    text-decoration: underline;
+}
+
+/* No escalated state */
+.no-escalated {
+    color: #2e844a;
+    font-size: 0.875rem;
+}
